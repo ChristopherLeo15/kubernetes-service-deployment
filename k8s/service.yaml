@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubernetes-service
+  labels:
+    app: kubernetes-service-deployment
+spec:
+  # Expose traffic to the server and use load balancer type
+  type: LoadBalancer
+  selector:
+    app: kubernetes-service-deployment
+  ports:
+    - name: http
+      port: 80 # Service port (external)
+      targetPort: 8080 # Container port (from main.go)
