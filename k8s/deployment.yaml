@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubernetes-service-deployment
+  labels:
+    app: kubernetes-service-deployment
+spec:
+  replicas: 2  # Two pods running
+  selector:
+    matchLabels:
+      app: kubernetes-service-deployment
+  template:
+    metadata:
+      labels:
+        app: kubernetes-service-deployment
+    spec:
+      containers:
+        - name: kubernetes-service-deployment
+          # Build with local image
+          image: kube-image:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_MESSAGE
+              value: "Hello from my Kubernetes!"
+            - name: PORT
+              value: "8080"
+          # Limit CPU and memory resources
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
