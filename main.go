@@ -19,7 +19,7 @@ func main() {
 	// Read a custom message from an environment variable.
 	message := os.Getenv("APP_MESSAGE")
 	if message == "" {
-		message = "Hello from my Kubernetes!"
+		message = "Hello from my Kubernetes mini project!"
 	}
 
 	// Kubernetes will automatically set the HOSTNAME variable with the pod name.
@@ -34,7 +34,7 @@ func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain")
 		_, _ = w.Write([]byte(
-			"Welcome to my Kubernetes project!\n" +
+			"Welcome to my Kubernetes mini project!\n" +
 				"Try visiting: /api/hello or /api/hello?name=YourName\n" +
 				"Health check: /healthz\n",
 		))
@@ -53,7 +53,7 @@ func main() {
 		name := r.URL.Query().Get("name")
 		message := message
 		if name != "" {
-			message = "Hello, " + name + "! Welcome to my Go + Kubernetes demo."
+			message = "Hello, " + name + "! Welcome to my Kubernetes mini project."
 		}
 
 		resp := response{
